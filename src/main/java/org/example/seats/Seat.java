@@ -18,6 +18,7 @@ public abstract class Seat {
     ) {
         this.type = type;
         this.number = number;
+        this.baseFare = baseFare;
         this.passenger = passenger;
     }
 
