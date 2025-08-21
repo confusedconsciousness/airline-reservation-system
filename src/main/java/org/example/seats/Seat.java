@@ -10,17 +10,17 @@ public abstract class Seat {
     private String number;
     private Passenger passenger;
 
-    public Seat (SeatType type,
-                 String number,
-                 double baseFare,
-                 Passenger passenger) {
+    public Seat(SeatType type,
+                String number,
+                double baseFare,
+                Passenger passenger) {
         this.type = type;
         this.number = number;
         this.baseFare = baseFare;
         this.passenger = passenger;
     }
 
-    public double getFare () {
+    public double getFare() {
         return baseFare;
     }
 

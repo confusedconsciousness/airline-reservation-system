@@ -5,7 +5,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.example.seats.Business;
-import org.example.seats.Premium;
+import org.example.seats.Economy;
 import org.example.seats.Seat;
 
 import java.util.Map;
@@ -25,7 +25,7 @@ public class Flight {
     // seat number -> seats
     private Map<String, Seat> seats = new ConcurrentHashMap<>();
 
-    public void seedSeats () {
+    public void seedSeats() {
         // say the total seats are 20, here 5% will be business class
         // 25% premium
         // rest will be economy class
@@ -44,23 +44,14 @@ public class Flight {
 
         for (int i = 1; i < economy; i++) {
             seatNumber = "E" + i;
-            seats.put(seatNumber, new Premium(seatNumber, baseFare, null));
+            seats.put(seatNumber, new Economy(seatNumber, baseFare, null));
         }
     }
 
 
-    public synchronized void assignSeat (
-            String number,
-            Seat seat
-    ) {
+    public synchronized void assignSeat(String number,
+                                        Seat seat) {
         seats.put(number, seat);
     }
-
-    public boolean checkIfSeatAvailable (
-            String number
-    ) {
-        return !seats.containsKey(number);
-    }
-
 
 }
