@@ -1,6 +1,7 @@
 package org.example;
 
 import org.example.seats.Seat;
+import org.example.seats.SeatType;
 import org.example.services.BookingService;
 import org.example.services.FlightService;
 import org.example.services.PassengerService;
@@ -42,12 +43,12 @@ public class Driver {
                 "Patna",
                 "20-08-2025",
                 bangaloreToPatnaFlight.getFlightNumber(),
-                Seat.SeatType.BUSINESS, john.getEmail()).ifPresent(System.out::println);
+                SeatType.BUSINESS, john.getEmail()).ifPresent(System.out::println);
         bookingService.bookFlight("Bangalore",
                 "Delhi",
                 "20-08-2025",
                 bangaloreToDelhiFlight.getFlightNumber(),
-                Seat.SeatType.ECONOMY, kishan.getEmail()).ifPresent(System.out::println);
+                SeatType.ECONOMY, kishan.getEmail()).ifPresent(System.out::println);
 
 
     }

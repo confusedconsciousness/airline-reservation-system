@@ -5,7 +5,6 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.example.seats.Business;
-import org.example.seats.Economy;
 import org.example.seats.Premium;
 import org.example.seats.Seat;
 
@@ -23,7 +22,7 @@ public class Flight {
     private String destination;
     private double baseFare;
     private int totalSeats;
-    // number -> seats
+    // seat number -> seats
     private Map<String, Seat> seats = new ConcurrentHashMap<>();
 
     public void seedSeats () {
@@ -32,30 +31,23 @@ public class Flight {
         // rest will be economy class
         int business = (int) (totalSeats * 0.05);
         int premium = (int) (totalSeats * 0.25);
-
+        int economy = (int) (totalSeats * 0.70);
+        String seatNumber;
         for (int i = 1; i <= business; i++) {
-            String seatNumber = "S" + i;
+            seatNumber = "B" + i;
+            seats.put(seatNumber, new Business(seatNumber, baseFare, null));
+        }
+        for (int i = 1; i <= premium; i++) {
+            seatNumber = "P" + i;
             seats.put(seatNumber, new Business(seatNumber, baseFare, null));
         }
 
-        for (int i = business + 1; i < business + premium; i++) {
-            String seatNumber = "S" + i;
+        for (int i = 1; i < economy; i++) {
+            seatNumber = "E" + i;
             seats.put(seatNumber, new Premium(seatNumber, baseFare, null));
         }
-
-        for (int i = business + premium + 1; i < totalSeats; i++) {
-            String seatNumber = "S" + i;
-            seats.put(seatNumber, new Economy(seatNumber, baseFare, null));
-        }
-
     }
 
-    public void addSeat (
-            String number,
-            Seat seat
-    ) {
-        seats.put(number, seat);
-    }
 
     public synchronized void assignSeat (
             String number,

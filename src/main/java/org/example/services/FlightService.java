@@ -13,15 +13,13 @@ public class FlightService {
     // {"20-08-2025" -> {"Mumbai:Delhi" -> [Flight1, Flight2]}}
     private final Map<String, Map<String, List<Flight>>> flights = new ConcurrentHashMap<>();
 
-    public Flight addFlight (
-            String date,
-            String origin,
-            String destination,
-            String flightNumber,
-            String airline,
-            double baseFare,
-            int totalSeats
-    ) {
+    public Flight addFlight (String date,
+                             String origin,
+                             String destination,
+                             String flightNumber,
+                             String airline,
+                             double baseFare,
+                             int totalSeats) {
         Flight flight = new Flight();
         flight.setFlightNumber(flightNumber);
         flight.setAirline(airline);
@@ -29,43 +27,35 @@ public class FlightService {
         flight.setDestination(destination);
         flight.setBaseFare(baseFare);
         flight.setTotalSeats(totalSeats);
-        flight.seedSeats(); // initialize the seats
+        // initialize the seats
+        flight.seedSeats();
 
         flights.computeIfAbsent(date, k -> new ConcurrentHashMap<>())
-                .computeIfAbsent(origin + ":" + destination, k -> new ArrayList<>())
-                .add(flight);
+               .computeIfAbsent(origin + ":" + destination, k -> new ArrayList<>()).add(flight);
 
         return flight;
     }
 
-    public List<Flight> getFlights (
-            String date,
-            String origin,
-            String destination
-    ) {
+    public List<Flight> getFlights (String date,
+                                    String origin,
+                                    String destination) {
         return flights.getOrDefault(date, new ConcurrentHashMap<>())
-                .getOrDefault(origin + ":" + destination, new ArrayList<>());
+                      .getOrDefault(origin + ":" + destination, new ArrayList<>());
     }
 
-    public Flight getFlightByNumber (
-            String date,
-            String origin,
-            String destination,
-            String flightNumber
-    ) {
+    public Flight getFlightByNumber (String date,
+                                     String origin,
+                                     String destination,
+                                     String flightNumber) {
         List<Flight> flightList = getFlights(date, origin, destination);
-        return flightList.stream()
-                .filter(flight -> flight.getFlightNumber().equals(flightNumber))
-                .findFirst()
-                .orElse(null);
+        return flightList.stream().filter(flight -> flight.getFlightNumber().equals(flightNumber)).findFirst()
+                         .orElse(null);
     }
 
-    public void cancelFlight (
-            String date,
-            String origin,
-            String destination,
-            String flightNumber
-    ) {
+    public void cancelFlight (String date,
+                              String origin,
+                              String destination,
+                              String flightNumber) {
         // get the schedule for the given date
         Map<String, List<Flight>> schedule = flights.get(date);
         if (schedule != null) {

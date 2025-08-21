@@ -4,6 +4,7 @@ import org.example.Flight;
 import org.example.Passenger;
 import org.example.Ticket;
 import org.example.seats.Seat;
+import org.example.seats.SeatType;
 
 import java.util.List;
 import java.util.Map;
@@ -17,22 +18,18 @@ public class BookingService {
     private final FlightService flightService;
     private final PassengerService passengerService;
 
-    public BookingService (
-            FlightService flightService,
-            PassengerService passengerService
-    ) {
+    public BookingService (FlightService flightService,
+                           PassengerService passengerService) {
         this.flightService = flightService;
         this.passengerService = passengerService;
     }
 
-    public Optional<Ticket> bookFlight (
-            String origin,
-            String destination,
-            String date,
-            String flightNumber,
-            Seat.SeatType seatType,
-            String email
-    ) {
+    public Optional<Ticket> bookFlight (String origin,
+                                        String destination,
+                                        String date,
+                                        String flightNumber,
+                                        SeatType seatType,
+                                        String email) {
         Passenger passenger = passengerService.getPassengerByEmail(email);
         if (passenger == null) {
             System.out.println("Passenger not found with email: " + email);
@@ -45,8 +42,8 @@ public class BookingService {
         }
 
         List<Seat> availableSeats = flight.getSeats().values().stream()
-                .filter(seat -> seat.getType() == seatType && seat.getPassenger() == null)
-                .toList();
+                                          .filter(seat -> seat.getType() == seatType && seat.getPassenger() == null)
+                                          .toList();
         if (availableSeats.isEmpty()) {
             System.out.println("No available seats of type " + seatType + " on flight " + flightNumber);
             return Optional.empty();
@@ -69,15 +66,12 @@ public class BookingService {
         return Optional.empty();
     }
 
-    private Ticket getTicketById (
-            String ticketId
-    ) {
+    private Ticket getTicketById (String ticketId) {
         return tickets.get(ticketId);
     }
 
 
-    private String generateTicketId (
-    ) {
+    private String generateTicketId () {
         return "TK" + ticketCounter.incrementAndGet();
     }
 }

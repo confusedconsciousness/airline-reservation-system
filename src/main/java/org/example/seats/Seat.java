@@ -10,12 +10,10 @@ public abstract class Seat {
     private String number;
     private Passenger passenger;
 
-    public Seat (
-            SeatType type,
-            String number,
-            double baseFare,
-            Passenger passenger
-    ) {
+    public Seat (SeatType type,
+                 String number,
+                 double baseFare,
+                 Passenger passenger) {
         this.type = type;
         this.number = number;
         this.baseFare = baseFare;
@@ -26,10 +24,5 @@ public abstract class Seat {
         return baseFare;
     }
 
-    public enum SeatType {
-        PREMIUM,
-        BUSINESS,
-        ECONOMY
-    }
 
 }
