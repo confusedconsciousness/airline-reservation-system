@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 public class FlightService {
     /*
@@ -48,7 +49,7 @@ public class FlightService {
         flight.seedSeats();
 
         flights.computeIfAbsent(date, k -> new ConcurrentHashMap<>())
-               .computeIfAbsent(origin + ":" + destination, k -> new ArrayList<>()).add(flight);
+               .computeIfAbsent(origin + ":" + destination, k -> new CopyOnWriteArrayList<>()).add(flight);
 
         return flight;
     }

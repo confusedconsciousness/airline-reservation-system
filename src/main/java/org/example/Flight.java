@@ -6,6 +6,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.example.seats.Business;
 import org.example.seats.Economy;
+import org.example.seats.Premium;
 import org.example.seats.Seat;
 
 import java.util.Map;
@@ -39,10 +40,10 @@ public class Flight {
         }
         for (int i = 1; i <= premium; i++) {
             seatNumber = "P" + i;
-            seats.put(seatNumber, new Business(seatNumber, baseFare, null));
+            seats.put(seatNumber, new Premium(seatNumber, baseFare, null));
         }
 
-        for (int i = 1; i < economy; i++) {
+        for (int i = 1; i <= economy; i++) {
             seatNumber = "E" + i;
             seats.put(seatNumber, new Economy(seatNumber, baseFare, null));
         }
@@ -54,4 +55,7 @@ public class Flight {
         seats.put(number, seat);
     }
 
+    public Map<String, Seat> getSeats() {
+        return Map.copyOf(seats);
+    }
 }

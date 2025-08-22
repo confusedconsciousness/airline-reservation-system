@@ -3,6 +3,8 @@ package org.example.services;
 import org.example.Flight;
 import org.example.Passenger;
 import org.example.Ticket;
+import org.example.exceptions.FlightNotFoundException;
+import org.example.exceptions.PassengerNotFoundException;
 import org.example.seats.Seat;
 import org.example.seats.SeatType;
 
@@ -11,8 +13,10 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.logging.Logger;
 
 public class BookingService {
+    private final Logger log = Logger.getLogger(BookingService.class.getName());
     private final AtomicInteger ticketCounter = new AtomicInteger(0);
     private final Map<String, Ticket> tickets = new ConcurrentHashMap<>();
     private final FlightService flightService;
@@ -32,13 +36,11 @@ public class BookingService {
                                               String email) {
         Passenger passenger = passengerService.getPassengerByEmail(email);
         if (passenger == null) {
-            System.out.println("Passenger not found with email: " + email);
-            return Optional.empty();
+            throw new PassengerNotFoundException("Passenger with email: " + email + "doesn't exists");
         }
         Flight flight = flightService.getFlightByNumber(date, origin, destination, flightNumber);
         if (flight == null) {
-            System.out.println("Flight not found for the given date, origin, destination and flight number");
-            return Optional.empty();
+            throw new FlightNotFoundException("Flight with number: " + flightNumber + "doesn't exists");
         }
 
         synchronized (flight) {
@@ -46,7 +48,7 @@ public class BookingService {
                                               .filter(seat -> seat.getType() == seatType && seat.getPassenger() == null)
                                               .toList();
             if (availableSeats.isEmpty()) {
-                System.out.println("No available seats of type " + seatType + " on flight " + flightNumber);
+                log.info("No available seats of type " + seatType + " on flight " + flightNumber);
                 return Optional.empty();
             }
             Seat seat = availableSeats.getFirst();
@@ -55,7 +57,8 @@ public class BookingService {
             Ticket ticket = new Ticket(generateTicketId(), passenger.getFirstName(), flight.getFlightNumber(),
                     seat.getNumber(), seat.getFare());
             tickets.put(ticket.getTicketId(), ticket);
-            System.out.println("Seat " + seat.getNumber() + " booked successfully for passenger " + passenger.getEmail() + " on flight " + flight.getFlightNumber());
+            log.info("Seat " + seat.getNumber() + " booked successfully for passenger " + passenger.getEmail() + " on" +
+                    " flight " + flight.getFlightNumber());
             return Optional.of(ticket);
         }
     }
